@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUR SECRET LOVE 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#180e2b;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:18px 10px}
+h1{color:#ff9ed2;margin:5px}
+p{margin:8px}
+#info{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:#ffd5ec}
+canvas{
+ display:block;width:95%;max-width:700px;height:auto;
+ margin:10px auto;background:#332052;
+ border:4px solid #ff9ed2;border-radius:14px;
+ touch-action:none;
+}
+button{
+ border:0;border-radius:14px;padding:13px 20px;
+ margin:5px;background:#ff80bd;color:#35132e;
+ font-weight:bold;font-size:16px;
+}
+.controls button{min-width:65px;font-size:23px}
+#message{color:#ffd1eb;min-height:28px}
+#photos{padding:15px}
+#photos img{
+ width:29%;max-width:180px;aspect-ratio:1;
+ object-fit:cover;border:3px solid #ff9ed2;
+ border-radius:12px;margin:4px;
+}
+#overlay{
+ position:fixed;inset:0;background:#180e2bee;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;z-index:5;
+}
+.panel{
+ background:#482653;border:3px solid #ff9ed2;
+ border-radius:22px;padding:25px;max-width:420px;width:100%;
+}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💗 OUR SECRET LOVE 💗</h1>
+<p>Our little adventure together ♡</p>
+<div id="info">
+ <span>ด่าน: <b id="level">1</b>/5</span>
+ <span>❤️ <b id="hearts">0</b></span>
+ <span>⏱️ <b id="time">60</b></span>
+ <span>ชีวิต: <b id="lives">3</b></span>
+</div>
+</header>
+
+<canvas id="game" width="700" height="380"></canvas>
+<div id="message">เก็บหัวใจให้ครบ แล้วไปหาเค้านะ 💕</div>
+
+<div class="controls">
+ <button id="left">⬅️</button>
+ <button id="jump">⬆️ กระโดด</button>
+ <button id="right">➡️</button>
+</div>
+<button onclick="toggleSound()">🔊 เปิด/ปิดเสียง</button>
+<button onclick="startGame()">เริ่มเกมใหม่</button>
+
+<section id="photos">
+<h3>📸 OUR MEMORIES 📸</h3>
+<p>เรื่องราวของเราทั้ง 5 รูป</p>
+<img src="photo1.jpg" alt="Our photo 1">
+<img src="photo2.jpg" alt="Our photo 2">
+<img src="photo3.jpg" alt="Our photo 3">
+<img src="photo4.jpg" alt="Our photo 4">
+<img src="photo5.jpg" alt="Our photo 5">
+</section>
+
+<div id="overlay">
+ <div class="panel">
+  <h1>OUR SECRET LOVE 💗</h1>
+  <p>พร้อมออกเดินทางไปเก็บหัวใจของเราหรือยัง?</p>
+  <p>กระโดดหลบสิ่งกีดขวาง เก็บหัวใจให้ครบทั้ง 5 ด่าน!</p>
+  <button onclick="startGame()">เริ่มการผจญภัย 💕</button>
+ </div>
+</div>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+
+let level=1,hearts=0,lives=3,time=60;
+let playing=false,sound=true,last=0;
+let keys={left:false,right:false};
+let player={x:40,y:290,w:25,h:32,vx:0,vy:0,ground:false};
+let platforms=[],obstacles=[],items=[];
+let audio;
+
+const messages=[
+ "เค้าดีใจที่มีเธออยู่ในชีวิต 💗",
+ "ขอบคุณที่เข้ามาเป็นความสุขของเค้า",
+ "ไม่ว่าจะด่านไหน เค้าก็อยากมีเธอข้าง ๆ",
+ "เธอคือคนพิเศษที่สุดของเค้า",
+ "รักเธอมากกว่าที่เกมนี้จะบอกได้ 💕"
+];
+
+function beep(freq=550){
+ if(!sound)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  let o=audio.createOscillator(),g=audio.createGain();
+  o.connect(g);g.connect(audio.destination);
+  o.frequency.value=freq;g.gain.value=.06;
+  o.start();o.stop(audio.currentTime+.12);
+ }catch(e){}
+}
+function toggleSound(){sound=!sound;$("message").textContent=sound?"เปิดเสียงแล้ว 🔊":"ปิดเสียงแล้ว 🔇"}
+
+function makeLevel(){
+ player.x=35;player.y=290;player.vx=0;player.vy=0;
+ platforms=[
+  {x:0,y:340,w:700,h:40},
+  {x:130,y:275,w:110,h:14},
+  {x:300,y:220,w:110,h:14},
+  {x:490,y:165,w:120,h:14}
+ ];
+ obstacles=[
+  {x:250+level*8,y:316,w:28,h:24},
+  {x:430,y:316,w:30,h:24},
+  {x:560-level*5,y:316,w:30,h:24}
+ ];
+ items=[
+  {x:165,y:240,got:false},
+  {x:335,y:185,got:false},
+  {x:535,y:130,got:false}
+ ];
+}
+function startGame(){
+ level=1;hearts=0;lives=3;time=60;
+ playing=true;
+ $("overlay").classList.add("hidden");
+ makeLevel();updateInfo();beep(700);
+}
+function updateInfo(){
+ $("level").textContent=level;
+ $("hearts").textContent=hearts;
+ $("lives").textContent=lives;
+ $("time").textContent=Math.max(0,Math.ceil(time));
+}
+function endGame(win){
+ playing=false;
+ $("overlay").classList.remove("hidden");
+ $("overlay").innerHTML=`
+ <div class="panel">
+ <h1>${win?"YOU DID IT! 💖":"GAME OVER 💔"}</h1>
+ <h2>${win?"เค้ารักเธอที่สุดเลย":"ลองอีกครั้งนะคนเก่ง"}</h2>
+ <p>${win?"ขอบคุณที่เป็นความสุขของเค้านะ":"ทุกด่านมีเธออยู่ในใจเสมอ"}</p>
+ <p>เก็บหัวใจได้ ${hearts} ดวง ❤️</p>
+ <p>Forever & Always ♡</p>
+ <button onclick="startGame()">เล่นอีกครั้ง 💕</button>
+ </div>`;
+ beep(win?880:180);
+}
+function nextLevel(){
+ if(level>=5){endGame(true);return}
+ level++;
+ $("message").textContent=messages[level-1];
+ makeLevel();updateInfo();beep(800);
+}
+function jump(){
+ if(playing&&player.ground){
+  player.vy=-12;player.ground=false;beep(420);
+ }
+}
+function hit(a,b){
+ return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+}
+function drawPlayer(){
+ // pixel character
+ ctx.fillStyle="#ffb6d9";
+ ctx.fillRect(player.x+5,player.y,16,13);
+ ctx.fillStyle="#39203f";
+ ctx.fillRect(player.x+7,player.y+5,3,3);
+ ctx.fillRect(player.x+17,player.y+5,3,3);
+ ctx.fillStyle="#ff80bd";
+ ctx.fillRect(player.x+3,player.y+13,20,13);
+ ctx.fillStyle="#fff";
+ ctx.fillRect(player.x+5,player.y+26,7,6);
+ ctx.fillRect(player.x+16,player.y+26,7,6);
+}
+function draw(){
+ ctx.clearRect(0,0,700,380);
+ ctx.fillStyle="#382052";ctx.fillRect(0,0,700,380);
+ // stars
+ for(let i=0;i<30;i++){
+  ctx.fillStyle="#fff0fa";
+  ctx.fillRect((i*83)%700,(i*47)%300,3,3);
+ }
+ platforms.forEach(p=>{
+  ctx.fillStyle="#a75b9e";ctx.fillRect(p.x,p.y,p.w,p.h);
+  ctx.fillStyle="#ffb5df";ctx.fillRect(p.x,p.y,p.w,4);
+ });
+ obstacles.forEach(o=>{
+  ctx.fillStyle="#ff557e";
+  ctx.fillRect(o.x,o.y,o.w,o.h);
+  ctx.fillStyle="#fff";
+  ctx.fillRect(o.x+5,o.y+5,5,5);
+  ctx.fillRect(o.x+18,o.y+5,5,5);
+ });
+ items.forEach(it=>{
+  if(!it.got){
+   ctx.font="25px Arial";ctx.fillText("❤️",it.x,it.y);
+  }
+ });
+ drawPlayer();
+ ctx.fillStyle="#fff";
+ ctx.font="15px Arial";
+ ctx.fillText("LEVEL "+level,15,25);
+}
+function update(dt){
+ if(!playing)return;
+ time-=dt;
+ if(time<=0){time=0;updateInfo();endGame(false);return}
+ player.vx=keys.left?-4.5:keys.right?4.5:0;
+ player.x+=player.vx;
+ player.vy+=.55;
+ player.y+=player.vy;
+ player.ground=false;
+ platforms.forEach(p=>{
+  if(player.x+player.w>p.x&&player.x<p.x+p.w&&
+     player.y+player.h>=p.y&&player.y+player.h<=p.y+18&&player.vy>=0){
+   player.y=p.y-player.h;player.vy=0;player.ground=true;
+  }
+ });
+ if(player.x<0)player.x=0;
+ if(player.x+player.w>700)player.x=700-player.w;
+ if(player.y>400){
+  lives--;beep(160);
+  if(lives<=0){endGame(false);return}
+  player.x=35;player.y=290;player.vy=0;
+ }
+ obstacles.forEach(o=>{
+  if(hit(player,o)){
+   lives--;player.x=35;player.y=290;player.vy=0;beep(160);
+   o.x=-100;
+   if(lives<=0){endGame(false);return}
+  }
+ });
+ items.forEach(it=>{
+  if(!it.got&&hit(player,{x:it.x,y:it.y-20,w:25,h:25})){
+   it.got=true;hearts++;beep(850);
+   $("message").textContent=messages[level-1];
+   if(items.every(i=>i.got))nextLevel();
+  }
+ });
+ updateInfo();
+}
+function loop(ts){
+ let dt=Math.min((ts-last)/1000,.04)||0;last=ts;
+ update(dt);draw();requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+function hold(id,key){
+ const b=$(id);
+ b.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true});
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>
+ b.addEventListener(ev,()=>keys[key]=false));
+}
+hold("left","left");hold("right","right");
+$("jump").addEventListener("pointerdown",e=>{e.preventDefault();jump()});
+window.addEventListener("keydown",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a")keys.left=true;
+ if(e.key==="ArrowRight"||e.key==="d")keys.right=true;
+ if(e.key===" "||e.key==="ArrowUp")jump();
+});
+window.addEventListener("keyup",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a")keys.left=false;
+ if(e.key==="ArrowRight"||e.key==="d")keys.right=false;
+});
+makeLevel();draw();
+</script>
+</body>
+</html>
