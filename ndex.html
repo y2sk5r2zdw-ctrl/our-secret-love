@@ -3,287 +3,212 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OUR SECRET LOVE 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUR SECRET LOVE ♡</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#180e2b;color:white;
- font-family:Arial,sans-serif;text-align:center;
-}
-header{padding:18px 10px}
-h1{color:#ff9ed2;margin:5px}
-p{margin:8px}
-#info{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:#ffd5ec}
-canvas{
- display:block;width:95%;max-width:700px;height:auto;
- margin:10px auto;background:#332052;
- border:4px solid #ff9ed2;border-radius:14px;
- touch-action:none;
-}
-button{
- border:0;border-radius:14px;padding:13px 20px;
- margin:5px;background:#ff80bd;color:#35132e;
- font-weight:bold;font-size:16px;
-}
-.controls button{min-width:65px;font-size:23px}
-#message{color:#ffd1eb;min-height:28px}
-#photos{padding:15px}
-#photos img{
- width:29%;max-width:180px;aspect-ratio:1;
- object-fit:cover;border:3px solid #ff9ed2;
- border-radius:12px;margin:4px;
-}
-#overlay{
- position:fixed;inset:0;background:#180e2bee;
- display:flex;align-items:center;justify-content:center;
- padding:20px;z-index:5;
-}
-.panel{
- background:#482653;border:3px solid #ff9ed2;
- border-radius:22px;padding:25px;max-width:420px;width:100%;
-}
-.hidden{display:none!important}
+body{margin:0;background:#21152f;color:white;font-family:Arial,sans-serif;text-align:center}
+header{padding:24px 10px}
+h1{color:#ffacd0;letter-spacing:3px}
+p{line-height:1.7}
+.panel,.card{max-width:800px;margin:15px auto;padding:16px}
+.card{background:#39264b;border:1px solid #a66c98;border-radius:18px}
+canvas{display:block;width:100%;background:linear-gradient(#30224e,#79517f);border:4px solid #ffacd0;border-radius:15px;touch-action:none}
+button{background:#ff91bf;color:#35172e;border:0;border-radius:25px;padding:12px 20px;font-size:16px;font-weight:bold;margin:6px}
+.controls{display:flex;justify-content:center;gap:12px}
+.controls button{width:100px;font-size:22px}
+#status{color:#ffd4e8;margin:12px}
+#message{color:#ffd2e8;min-height:30px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gallery img{width:100%;height:190px;object-fit:cover;border:3px solid #ffacd0;border-radius:13px}
+.gallery img:last-child{grid-column:1/-1}
+footer{padding:25px;color:#ffacd0}
 </style>
 </head>
 <body>
-
 <header>
-<h1>💗 OUR SECRET LOVE 💗</h1>
-<p>Our little adventure together ♡</p>
-<div id="info">
- <span>ด่าน: <b id="level">1</b>/5</span>
- <span>❤️ <b id="hearts">0</b></span>
- <span>⏱️ <b id="time">60</b></span>
- <span>ชีวิต: <b id="lives">3</b></span>
-</div>
+<h1>♡ OUR SECRET LOVE ♡</h1>
+<p>เกมเล็ก ๆ เค้าตั้งใจทำให้เธอมากปวดหัวสุดๆเเต่เค้าทำได้เเล้ว<br>เก็บหัวใจให้ครบ แล้วไปเจอกันที่ปลายทางนะ</p>
 </header>
 
-<canvas id="game" width="700" height="380"></canvas>
-<div id="message">เก็บหัวใจให้ครบ แล้วไปหาเค้านะ 💕</div>
-
+<div class="panel">
+<div id="status">ด่าน 1 / 5　♡ 0/3　⏱ 90</div>
+<canvas id="game" width="760" height="380"></canvas>
+<button onclick="startGame()">เริ่มเกม 💗</button>
+<button onclick="toggleSound()" id="soundBtn">🔊 เสียงเปิด</button>
 <div class="controls">
- <button id="left">⬅️</button>
- <button id="jump">⬆️ กระโดด</button>
- <button id="right">➡️</button>
+<button id="left">◀</button>
+<button id="jump">กระโดด ⬆</button>
+<button id="right">▶</button>
 </div>
-<button onclick="toggleSound()">🔊 เปิด/ปิดเสียง</button>
-<button onclick="startGame()">เริ่มเกมใหม่</button>
-
-<section id="photos">
-<h3>📸 OUR MEMORIES 📸</h3>
-<p>เรื่องราวของเราทั้ง 5 รูป</p>
-<img src="photo1.jpg" alt="Our photo 1">
-<img src="photo2.jpg" alt="Our photo 2">
-<img src="photo3.jpg" alt="Our photo 3">
-<img src="photo4.jpg" alt="Our photo 4">
-<img src="photo5.jpg" alt="Our photo 5">
-</section>
-
-<div id="overlay">
- <div class="panel">
-  <h1>OUR SECRET LOVE 💗</h1>
-  <p>พร้อมออกเดินทางไปเก็บหัวใจของเราหรือยัง?</p>
-  <p>กระโดดหลบสิ่งกีดขวาง เก็บหัวใจให้ครบทั้ง 5 ด่าน!</p>
-  <button onclick="startGame()">เริ่มการผจญภัย 💕</button>
- </div>
+<p id="message">กดเริ่มเกม แล้วเก็บหัวใจให้ครบ 3 ดวงในแต่ละด่าน!</p>
 </div>
+
+<div class="card">
+<h2>📸 OUR MEMORIES</h2>
+<p>ความทรงจำของเราทั้ง 5 รูป</p>
+<div class="gallery">
+<img src="IMG_1709.jpeg" alt="ความทรงจำ 1">
+<img src="IMG_0951.jpeg" alt="ความทรงจำ 2">
+<img src="IMG_0953.jpeg" alt="ความทรงจำ 3">
+<img src="IMG_0956.jpeg" alt="ความทรงจำ 4">
+<img src="IMG_0957.jpeg" alt="ความทรงจำ 5">
+</div>
+</div>
+
+<div class="card">
+<h2>💌 ถึงนัทคนพิเศษ</h2>
+<p>
+ขอบคุณที่เข้ามาเป็นความสุขของเค้าพาเค้าไปเห็นโลกกว้างๆ<br>
+ไม่ว่าจะผ่านไปกี่ด่าน เค้าก็ยังอยากมีเธออยู่ข้าง ๆ<br>
+เค้ารักเธอที่สุดเลยนะ ♡
+</p>
+<p>ตั้งแต่วันที่ 27 พฤษภาคม 2019<br>
+ไม่มีวันไหนที่อยากไปไหนเค้าอยากสร้างเรื่องราวของเราต่อไปเรื่อย ๆ</p>
+</div>
+
+<footer>FOREVER & ALWAYS ♡</footer>
 
 <script>
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
-const $=id=>document.getElementById(id);
+const W=760,H=380,ground=320;
+let level=1,hearts=0,time=90,running=false,sound=true,audio=null,last=0;
+let player={x:55,y:260,w:25,h:38,vy:0,onGround:false};
+let keys={left:false,right:false},obstacles=[],heartSpots=[],goal=710;
 
-let level=1,hearts=0,lives=3,time=60;
-let playing=false,sound=true,last=0;
-let keys={left:false,right:false};
-let player={x:40,y:290,w:25,h:32,vx:0,vy:0,ground:false};
-let platforms=[],obstacles=[],items=[];
-let audio;
-
-const messages=[
- "เค้าดีใจที่มีเธออยู่ในชีวิต 💗",
- "ขอบคุณที่เข้ามาเป็นความสุขของเค้า",
- "ไม่ว่าจะด่านไหน เค้าก็อยากมีเธอข้าง ๆ",
- "เธอคือคนพิเศษที่สุดของเค้า",
- "รักเธอมากกว่าที่เกมนี้จะบอกได้ 💕"
-];
-
+function setupLevel(){
+ player.x=55;player.y=260;player.vy=0;
+ hearts=0;
+ heartSpots=[
+ {x:190,y:240,taken:false},
+ {x:390,y:190,taken:false},
+ {x:570,y:240,taken:false}
+ ];
+ obstacles=[];
+ for(let i=0;i<level+2;i++)
+ obstacles.push({x:150+i*105,y:ground-25,w:27,h:25});
+ document.getElementById("message").textContent=
+ ["เริ่มต้นการเดินทางของเรา 💗","เก็บหัวใจของเค้าให้หมดนะ","อีกนิดเดียวก็ถึงแล้ว!","เราจะผ่านไปด้วยกัน","ด่านสุดท้ายแล้ว คนเก่งของเค้า!"][level-1];
+ updateStatus();
+}
+function updateStatus(){
+ document.getElementById("status").textContent=
+ `ด่าน ${level}/5　♡ ${hearts}/3　⏱ ${Math.ceil(time)}`;
+}
 function beep(freq=550){
  if(!sound)return;
  try{
-  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
-  let o=audio.createOscillator(),g=audio.createGain();
-  o.connect(g);g.connect(audio.destination);
-  o.frequency.value=freq;g.gain.value=.06;
-  o.start();o.stop(audio.currentTime+.12);
+ audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+ let o=audio.createOscillator(),g=audio.createGain();
+ o.frequency.value=freq;o.connect(g);g.connect(audio.destination);
+ g.gain.value=.06;o.start();o.stop(audio.currentTime+.12);
  }catch(e){}
 }
-function toggleSound(){sound=!sound;$("message").textContent=sound?"เปิดเสียงแล้ว 🔊":"ปิดเสียงแล้ว 🔇"}
-
-function makeLevel(){
- player.x=35;player.y=290;player.vx=0;player.vy=0;
- platforms=[
-  {x:0,y:340,w:700,h:40},
-  {x:130,y:275,w:110,h:14},
-  {x:300,y:220,w:110,h:14},
-  {x:490,y:165,w:120,h:14}
- ];
- obstacles=[
-  {x:250+level*8,y:316,w:28,h:24},
-  {x:430,y:316,w:30,h:24},
-  {x:560-level*5,y:316,w:30,h:24}
- ];
- items=[
-  {x:165,y:240,got:false},
-  {x:335,y:185,got:false},
-  {x:535,y:130,got:false}
- ];
+function toggleSound(){
+ sound=!sound;
+ document.getElementById("soundBtn").textContent=sound?"🔊 เสียงเปิด":"🔇 เสียงปิด";
 }
 function startGame(){
- level=1;hearts=0;lives=3;time=60;
- playing=true;
- $("overlay").classList.add("hidden");
- makeLevel();updateInfo();beep(700);
-}
-function updateInfo(){
- $("level").textContent=level;
- $("hearts").textContent=hearts;
- $("lives").textContent=lives;
- $("time").textContent=Math.max(0,Math.ceil(time));
-}
-function endGame(win){
- playing=false;
- $("overlay").classList.remove("hidden");
- $("overlay").innerHTML=`
- <div class="panel">
- <h1>${win?"YOU DID IT! 💖":"GAME OVER 💔"}</h1>
- <h2>${win?"เค้ารักเธอที่สุดเลย":"ลองอีกครั้งนะคนเก่ง"}</h2>
- <p>${win?"ขอบคุณที่เป็นความสุขของเค้านะ":"ทุกด่านมีเธออยู่ในใจเสมอ"}</p>
- <p>เก็บหัวใจได้ ${hearts} ดวง ❤️</p>
- <p>Forever & Always ♡</p>
- <button onclick="startGame()">เล่นอีกครั้ง 💕</button>
- </div>`;
- beep(win?880:180);
-}
-function nextLevel(){
- if(level>=5){endGame(true);return}
- level++;
- $("message").textContent=messages[level-1];
- makeLevel();updateInfo();beep(800);
+ level=1;time=90;running=true;
+ setupLevel();last=performance.now();
+ requestAnimationFrame(loop);
 }
 function jump(){
- if(playing&&player.ground){
-  player.vy=-12;player.ground=false;beep(420);
- }
+ if(running&&player.onGround){player.vy=-12;player.onGround=false;beep(650);}
 }
+function bind(id,key){
+ let el=document.getElementById(id);
+ el.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true});
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false));
+}
+bind("left","left");bind("right","right");
+document.getElementById("jump").addEventListener("pointerdown",e=>{e.preventDefault();jump()});
+document.addEventListener("keydown",e=>{
+ if(e.code==="ArrowLeft"||e.code==="KeyA")keys.left=true;
+ if(e.code==="ArrowRight"||e.code==="KeyD")keys.right=true;
+ if(e.code==="Space"||e.code==="ArrowUp")jump();
+});
+document.addEventListener("keyup",e=>{
+ if(e.code==="ArrowLeft"||e.code==="KeyA")keys.left=false;
+ if(e.code==="ArrowRight"||e.code==="KeyD")keys.right=false;
+});
 function hit(a,b){
  return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 }
-function drawPlayer(){
- // pixel character
- ctx.fillStyle="#ffb6d9";
- ctx.fillRect(player.x+5,player.y,16,13);
- ctx.fillStyle="#39203f";
- ctx.fillRect(player.x+7,player.y+5,3,3);
- ctx.fillRect(player.x+17,player.y+5,3,3);
- ctx.fillStyle="#ff80bd";
- ctx.fillRect(player.x+3,player.y+13,20,13);
- ctx.fillStyle="#fff";
- ctx.fillRect(player.x+5,player.y+26,7,6);
- ctx.fillRect(player.x+16,player.y+26,7,6);
-}
 function draw(){
- ctx.clearRect(0,0,700,380);
- ctx.fillStyle="#382052";ctx.fillRect(0,0,700,380);
- // stars
- for(let i=0;i<30;i++){
-  ctx.fillStyle="#fff0fa";
-  ctx.fillRect((i*83)%700,(i*47)%300,3,3);
- }
- platforms.forEach(p=>{
-  ctx.fillStyle="#a75b9e";ctx.fillRect(p.x,p.y,p.w,p.h);
-  ctx.fillStyle="#ffb5df";ctx.fillRect(p.x,p.y,p.w,4);
- });
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle="#fff0fa";
+ for(let i=0;i<35;i++)ctx.fillRect((i*83+level*21)%W,(i*47)%250,3,3);
+ ctx.fillStyle="#a66b91";ctx.fillRect(0,ground,W,H-ground);
+ ctx.fillStyle="#f7a8d0";ctx.fillRect(0,ground,W,7);
+ ctx.font="25px Arial";ctx.fillText("🏁",goal-15,ground-70);
  obstacles.forEach(o=>{
-  ctx.fillStyle="#ff557e";
-  ctx.fillRect(o.x,o.y,o.w,o.h);
-  ctx.fillStyle="#fff";
-  ctx.fillRect(o.x+5,o.y+5,5,5);
-  ctx.fillRect(o.x+18,o.y+5,5,5);
+ ctx.fillStyle="#f16a9d";ctx.fillRect(o.x,o.y,o.w,o.h);
  });
- items.forEach(it=>{
-  if(!it.got){
-   ctx.font="25px Arial";ctx.fillText("❤️",it.x,it.y);
-  }
+ heartSpots.forEach(h=>{
+ if(!h.taken){ctx.font="26px Arial";ctx.fillText("💗",h.x,h.y);}
  });
- drawPlayer();
+ ctx.fillStyle="#ffb7d5";ctx.fillRect(player.x+5,player.y,16,13);
+ ctx.fillStyle="#513052";
+ ctx.fillRect(player.x+8,player.y+5,3,3);
+ ctx.fillRect(player.x+17,player.y+5,3,3);
+ ctx.fillStyle="#f08bb8";ctx.fillRect(player.x,player.y+13,25,18);
  ctx.fillStyle="#fff";
- ctx.font="15px Arial";
- ctx.fillText("LEVEL "+level,15,25);
+ ctx.fillRect(player.x+3,player.y+31,7,7);
+ ctx.fillRect(player.x+16,player.y+31,7,7);
 }
-function update(dt){
- if(!playing)return;
- time-=dt;
- if(time<=0){time=0;updateInfo();endGame(false);return}
- player.vx=keys.left?-4.5:keys.right?4.5:0;
- player.x+=player.vx;
- player.vy+=.55;
- player.y+=player.vy;
- player.ground=false;
- platforms.forEach(p=>{
-  if(player.x+player.w>p.x&&player.x<p.x+p.w&&
-     player.y+player.h>=p.y&&player.y+player.h<=p.y+18&&player.vy>=0){
-   player.y=p.y-player.h;player.vy=0;player.ground=true;
-  }
- });
- if(player.x<0)player.x=0;
- if(player.x+player.w>700)player.x=700-player.w;
- if(player.y>400){
-  lives--;beep(160);
-  if(lives<=0){endGame(false);return}
-  player.x=35;player.y=290;player.vy=0;
+function finishLevel(){
+ if(level<5){level++;setupLevel();beep(800);}
+ else{
+ running=false;
+ document.getElementById("message").textContent="🎆 เธอชนะแล้ว! เค้ารักเธอเธอชนะมาตั้งนานเเล้ว 💗";
+ ctx.fillStyle="rgba(25,10,35,.85)";ctx.fillRect(0,0,W,H);
+ ctx.textAlign="center";ctx.fillStyle="#ffd1e8";
+ ctx.font="bold 36px Arial";ctx.fillText("YOU DID IT! ♡",W/2,145);
+ ctx.font="24px Arial";ctx.fillText("ขอโทษที่พูดไม่เก่งเค้ารักเธอที่สุดเลย",W/2,200);
+ ctx.font="18px Arial";ctx.fillText("FOREVER & ALWAYS",W/2,240);
+ ctx.textAlign="left";beep(950);
  }
+}
+function loop(now){
+ if(!running)return;
+ let dt=Math.min((now-last)/1000,.04);last=now;
+ time-=dt;
+ if(time<=0){
+ time=0;running=false;
+ document.getElementById("message").textContent="หมดเวลาแล้ว ลองเล่นใหม่นะ 💗";
+ updateStatus();return;
+ }
+ player.vy+=.55;player.y+=player.vy;
+ if(keys.left)player.x-=4.2;
+ if(keys.right)player.x+=4.2;
+ player.x=Math.max(0,Math.min(W-player.w,player.x));
+ if(player.y+player.h>=ground){
+ player.y=ground-player.h;player.vy=0;player.onGround=true;
+ }
+ heartSpots.forEach(h=>{
+ if(!h.taken&&hit(player,{x:h.x,y:h.y-24,w:25,h:25})){
+ h.taken=true;hearts++;beep(780);
+ }
+ });
  obstacles.forEach(o=>{
-  if(hit(player,o)){
-   lives--;player.x=35;player.y=290;player.vy=0;beep(160);
-   o.x=-100;
-   if(lives<=0){endGame(false);return}
-  }
+ if(hit(player,o)){
+ player.x=55;player.y=ground-player.h;player.vy=0;
+ time=Math.max(0,time-3);beep(180);
+ }
  });
- items.forEach(it=>{
-  if(!it.got&&hit(player,{x:it.x,y:it.y-20,w:25,h:25})){
-   it.got=true;hearts++;beep(850);
-   $("message").textContent=messages[level-1];
-   if(items.every(i=>i.got))nextLevel();
-  }
- });
- updateInfo();
+ if(player.x>goal-15){
+ if(hearts>=3)finishLevel();
+ else{
+ player.x=goal-35;
+ document.getElementById("message").textContent="ยังเก็บหัวใจไม่ครบ 3 ดวงนะ 💗";
+ }
+ }
+ updateStatus();draw();
+ if(running)requestAnimationFrame(loop);
 }
-function loop(ts){
- let dt=Math.min((ts-last)/1000,.04)||0;last=ts;
- update(dt);draw();requestAnimationFrame(loop);
-}
-requestAnimationFrame(loop);
-
-function hold(id,key){
- const b=$(id);
- b.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true});
- ["pointerup","pointerleave","pointercancel"].forEach(ev=>
- b.addEventListener(ev,()=>keys[key]=false));
-}
-hold("left","left");hold("right","right");
-$("jump").addEventListener("pointerdown",e=>{e.preventDefault();jump()});
-window.addEventListener("keydown",e=>{
- if(e.key==="ArrowLeft"||e.key==="a")keys.left=true;
- if(e.key==="ArrowRight"||e.key==="d")keys.right=true;
- if(e.key===" "||e.key==="ArrowUp")jump();
-});
-window.addEventListener("keyup",e=>{
- if(e.key==="ArrowLeft"||e.key==="a")keys.left=false;
- if(e.key==="ArrowRight"||e.key==="d")keys.right=false;
-});
-makeLevel();draw();
+draw();
 </script>
 </body>
 </html>
